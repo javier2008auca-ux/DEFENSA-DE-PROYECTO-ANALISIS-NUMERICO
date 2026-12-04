@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modelación Matricial de Rigidez en Cercha Tipo Pratt 2D | Universidad Tecnológica Indoamérica</title>
+  <title>Cercha Pratt de Acero · Matriz de Rigidez Global | Universidad Indoamérica</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,11 +22,11 @@
         extend: {
           colors: {
             indo: {
-              purple: '#2A1446',
-              purpleMid: '#3B1C63',
-              purpleDark: '#1A0B2E',
+              purple: '#2E1A47',
+              purpleDark: '#1B0E2E',
+              purpleLight: '#4A2C70',
               orange: '#F37021',
-              orangeLight: '#FF8C3B',
+              orangeLight: '#FF8A42',
               bg: '#F8F7FB',
             }
           },
@@ -87,7 +87,7 @@
       border-radius: 9999px;
     }
     .matrix-scroll::-webkit-scrollbar-thumb {
-      background: #3B1C63;
+      background: #4A2C70;
       border-radius: 9999px;
     }
 
@@ -115,16 +115,16 @@
     <video id="hero-video" src="assets/fondo.mp4" class="fixed inset-0 w-full h-full object-cover z-0 pointer-events-none" autoplay loop muted playsinline onerror="handleVideoError()"></video>
 
     <!-- Capa morada translúcida para garantizar contraste nítido en textos -->
-    <div class="fixed inset-0 z-10 bg-gradient-to-b from-[#1A0B2E]/84 via-[#2A1446]/68 to-[#140724]/90 pointer-events-none"></div>
+    <div class="fixed inset-0 z-10 bg-gradient-to-b from-[#1B0E2E]/80 via-[#2E1A47]/60 to-[#160A26]/88 pointer-events-none"></div>
 
     <!-- Elementos geométricos decorativos (Esquinas con margen de seguridad para no chocar con el logo) -->
-    <div class="dot-grid w-24 h-20 fixed top-2 left-2 z-10 opacity-50 pointer-events-none"></div>
-    <div class="dot-grid w-28 h-20 fixed bottom-3 right-3 z-10 opacity-65 pointer-events-none"></div>
+    <div class="dot-grid w-24 h-20 fixed top-2 left-2 z-10 opacity-60 pointer-events-none"></div>
+    <div class="dot-grid w-28 h-20 fixed bottom-3 right-3 z-10 opacity-70 pointer-events-none"></div>
 
     <!-- Triángulos geométricos esquina superior derecha -->
     <div class="fixed top-0 right-0 z-10 pointer-events-none overflow-hidden w-36 h-36 sm:w-52 sm:h-52">
       <svg viewBox="0 0 200 200" class="w-full h-full">
-        <polygon points="75,0 200,0 200,125" fill="#2A1446" />
+        <polygon points="75,0 200,0 200,125" fill="#2E1A47" />
         <polygon points="60,0 75,0 200,125 200,140" fill="#FFFFFF" />
         <polygon points="42,0 60,0 200,140 200,158" fill="#F37021" />
       </svg>
@@ -133,7 +133,7 @@
     <!-- Triángulos geométricos esquina inferior izquierda -->
     <div class="fixed bottom-0 left-0 z-10 pointer-events-none overflow-hidden w-36 h-36 sm:w-52 sm:h-52">
       <svg viewBox="0 0 200 200" class="w-full h-full">
-        <polygon points="0,75 125,200 0,200" fill="#2A1446" />
+        <polygon points="0,75 125,200 0,200" fill="#2E1A47" />
         <polygon points="0,60 140,200 125,200 0,75" fill="#FFFFFF" />
         <polygon points="0,42 158,200 140,200 0,60" fill="#F37021" />
       </svg>
@@ -170,19 +170,23 @@
 
     <!-- CENTRO DE PORTADA: Título Principal + Franja Horizontal Blanca + Único Botón -->
     <main class="relative z-30 my-auto py-6 flex flex-col items-center text-center">
-      <p class="font-display font-extrabold text-base sm:text-xl md:text-2xl tracking-tight uppercase text-white px-4 mb-3 sm:mb-4 drop-shadow-md">
-        MODELACIÓN MATRICIAL DE RIGIDEZ EN
+      <p class="font-display font-extrabold text-lg sm:text-2xl md:text-3xl tracking-tight uppercase text-white px-4 mb-3 sm:mb-4 drop-shadow-md">
+        FORMULACIÓN Y ENSAMBLAJE DE LA
       </p>
 
       <!-- Franja horizontal blanca de ancho completo -->
       <div class="w-full bg-white py-3.5 sm:py-5 px-4 shadow-2xl border-y-4 border-indo-orange">
         <h1 class="font-display font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight uppercase text-indo-purple leading-none">
-          CERCHA TIPO PRATT 2D
+          MATRIZ DE RIGIDEZ GLOBAL
         </h1>
       </div>
 
-      <p class="font-display font-bold text-sm sm:text-lg md:text-xl tracking-wide uppercase text-orange-200 px-4 mt-3 sm:mt-4 drop-shadow-md">
-        ENSAMBLAJE DE MATRIZ GLOBAL (36×36) · CUBIERTA MERCADO INTERCULTURAL DE PILAHUÍN
+      <p class="font-display font-extrabold text-lg sm:text-2xl md:text-3xl tracking-tight uppercase text-white px-4 mt-3 sm:mt-4 drop-shadow-md">
+        DE UNA CERCHA PRATT DE ACERO
+      </p>
+
+      <p class="text-xs sm:text-sm text-purple-100 max-w-2xl px-6 mt-3 font-medium drop-shadow">
+        Proyecto Formativo: Análisis Numérico · Cubierta de Galpón — Mercado Intercultural de Pilahuín
       </p>
 
       <!-- Único botón de acción en portada -->
@@ -206,7 +210,7 @@
           MICHAEL AUCATOMA · ESTEBAN ÑAUÑAY · MATEO GARCÍA · JONATHAN CHALÁN
         </p>
         <p class="text-[11px] sm:text-xs text-purple-200 mt-1.5 font-medium">
-          Docente: <span class="text-white font-semibold">Ing. Fabiana Cunalata</span> · Ambato, Ecuador · 2026
+          Docente: <span class="text-white font-semibold">Ing. Fabiana Cunalata</span> · Ambato / Ecuador · 2026
         </p>
       </div>
 
@@ -242,7 +246,7 @@
           </div>
           <div>
             <span class="font-display font-extrabold text-xs sm:text-sm tracking-wide uppercase block leading-none">Indoamérica · Ing. Civil</span>
-            <span class="text-[11px] text-orange-300 font-medium">Cercha Pratt 2D · Matriz de Rigidez</span>
+            <span class="text-[11px] text-orange-300 font-medium">Cercha Pratt · Matriz de Rigidez</span>
           </div>
         </button>
 
@@ -306,14 +310,14 @@
               Índice de Exposición
             </span>
             <h1 class="font-display font-black text-2xl sm:text-3xl text-indo-purple">
-              Modelación Matricial de Rigidez en Cercha Tipo Pratt 2D
+              Análisis Numérico de Cercha Plana Tipo Pratt
             </h1>
             <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-3xl">
-              Explora los 5 módulos del proyecto: fundamentación teórica con simulador axial, metodología en obra con ubicación y galería fotográfica, programa web con código QR, matriz global <span class="font-mono font-semibold text-indo-purple">K (36×36)</span> y conclusiones.
+              Navega por los 5 módulos del proyecto: fundamentación visual, metodología en obra con ubicación y galería fotográfica, programa web con código QR, matriz global <span class="font-mono font-semibold text-indo-purple">K (36×36)</span> y conclusiones.
             </p>
           </div>
           <div class="flex items-center gap-3 shrink-0">
-            <button onclick="goToView('mod1')" class="bg-indo-purple hover:bg-indo-purpleMid text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider px-5 py-3.5 rounded-2xl shadow-md transition cursor-pointer flex items-center gap-2">
+            <button onclick="goToView('mod1')" class="bg-indo-purple hover:bg-indo-purpleLight text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider px-5 py-3.5 rounded-2xl shadow-md transition cursor-pointer flex items-center gap-2">
               <span>Comenzar en Módulo 01</span>
               <span>→</span>
             </button>
@@ -330,9 +334,9 @@
                 <span class="w-12 h-12 rounded-2xl bg-indo-purple text-white font-display font-black text-lg flex items-center justify-center group-hover:bg-indo-orange transition">01</span>
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-indo-orange transition">Fundamentos</span>
               </div>
-              <h2 class="font-display font-extrabold text-xl text-indo-purple mb-2">Fundamentos Teóricos</h2>
+              <h2 class="font-display font-extrabold text-xl text-indo-purple mb-2">Fundamentación Teórica</h2>
               <p class="text-sm text-slate-600 leading-relaxed">
-                Conceptos clave de matriz de rigidez global, transformación de coordenadas, condiciones de contorno y simulador axial de tracción y compresión.
+                Conceptos visuales clave de cercha plana tipo Pratt, esquema rotulado de sus partes y simulador de tracción y compresión.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indo-purple group-hover:text-indo-orange">
@@ -348,9 +352,9 @@
                 <span class="w-12 h-12 rounded-2xl bg-indo-purple text-white font-display font-black text-lg flex items-center justify-center group-hover:bg-indo-orange transition">02</span>
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-indo-orange transition">Obra & Modelo</span>
               </div>
-              <h2 class="font-display font-extrabold text-xl text-indo-purple mb-2">Metodología y Visita Técnica</h2>
+              <h2 class="font-display font-extrabold text-xl text-indo-purple mb-2">Contextualización y Metodología</h2>
               <p class="text-sm text-slate-600 leading-relaxed">
-                4 etapas de desarrollo, modelo de 18 nodos y 33 barras, mapa interactivo "Nuestra ubicación" y galería fotográfica del Mercado de Pilahuín.
+                4 etapas de desarrollo, modelo AutoCAD de 18 nodos y 33 barras, mapa interactivo "Nuestra ubicación" y galería fotográfica de Pilahuín.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indo-purple group-hover:text-indo-orange">
@@ -366,7 +370,7 @@
                 <span class="w-12 h-12 rounded-2xl bg-indo-orange text-white font-display font-black text-lg flex items-center justify-center">03</span>
                 <span class="px-2.5 py-1 rounded-full bg-white/15 text-orange-300 text-[11px] font-bold uppercase tracking-wider">Software + QR</span>
               </div>
-              <h2 class="font-display font-extrabold text-xl text-white mb-2">Programa Computacional & Acceso QR</h2>
+              <h2 class="font-display font-extrabold text-xl text-white mb-2">Programa Web y Código QR</h2>
               <p class="text-sm text-purple-200 leading-relaxed">
                 Código QR escaneable para abrir directamente nuestra aplicación en GitHub Pages y calcular la matriz de rigidez de la cercha.
               </p>
@@ -384,9 +388,9 @@
                 <span class="w-12 h-12 rounded-2xl bg-indo-purple text-white font-display font-black text-lg flex items-center justify-center group-hover:bg-indo-orange transition">04</span>
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-indo-orange transition">Cálculo Numérico</span>
               </div>
-              <h2 class="font-display font-extrabold text-xl text-indo-purple mb-2">Explorador de Resultados y Matriz Global K (36×36)</h2>
+              <h2 class="font-display font-extrabold text-xl text-indo-purple mb-2">Resultados y Matriz de Rigidez Global (36×36)</h2>
               <p class="text-sm text-slate-600 leading-relaxed">
-                Inspección interactiva de la matriz global adimensional <span class="font-mono text-xs bg-purple-50 px-1.5 py-0.5 rounded text-indo-purple">K̃ = K/k</span>, bloques locales por elemento, matriz reducida <span class="font-mono text-xs bg-purple-50 px-1.5 py-0.5 rounded text-indo-purple">Kff (33×33)</span> y verificaciones numéricas.
+                Explorador interactivo de la matriz global adimensional <span class="font-mono text-xs bg-purple-50 px-1.5 py-0.5 rounded text-indo-purple">K̃ = K/k</span>, matriz reducida <span class="font-mono text-xs bg-purple-50 px-1.5 py-0.5 rounded text-indo-purple">Kff (33×33)</span>, conectividad de las 33 barras y verificaciones numéricas.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indo-purple group-hover:text-indo-orange">
@@ -404,7 +408,7 @@
               </div>
               <h2 class="font-display font-extrabold text-xl text-indo-purple mb-2">Conclusiones y Cierre</h2>
               <p class="text-sm text-slate-600 leading-relaxed">
-                4 aprendizajes esenciales del equipo sobre el ensamblaje matricial, la utilidad del software propio y la relación entre obra y cálculo.
+                Aprendizajes clave del equipo sobre el ensamblaje matricial, la utilidad del software propio y la relación entre obra y cálculo.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indo-purple group-hover:text-indo-orange">
@@ -417,65 +421,82 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- MÓDULO 01: FUNDAMENTOS TEÓRICOS (VISUAL Y CONCISO)                -->
+      <!-- MÓDULO 01: FUNDAMENTACIÓN TEÓRICA (VISUAL Y CONCISA)              -->
       <!-- ================================================================= -->
       <section id="view-mod1" class="view-section hidden module-enter space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span class="text-xs font-extrabold uppercase tracking-widest text-indo-orange">Módulo 01 · Bases Estructurales</span>
-            <h1 class="font-display font-black text-2xl sm:text-3xl text-indo-purple">Fundamentos Teóricos: Cercha Tipo Pratt 2D</h1>
+            <h1 class="font-display font-black text-2xl sm:text-3xl text-indo-purple">Fundamentación Teórica: Cercha Tipo Pratt</h1>
           </div>
-          <button onclick="goToView('mod2')" class="bg-indo-purple hover:bg-indo-purpleMid text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition cursor-pointer">
+          <button onclick="goToView('mod2')" class="bg-indo-purple hover:bg-indo-purpleLight text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition cursor-pointer">
             Siguiente: Metodología →
           </button>
         </div>
 
-        <!-- 3 Tarjetas Conceptuales Clave -->
+        <!-- 3 Tarjetas Conceptuales Cortas con Ilustración SVG -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Tarjeta 1: Matriz de Rigidez Global -->
+          <!-- Tarjeta 1: ¿Qué es una cercha plana? -->
           <div class="bg-white rounded-3xl p-6 shadow-sm border border-purple-100 flex flex-col justify-between">
             <div>
-              <div class="bg-purple-50 rounded-2xl p-3 mb-4 border border-purple-100 flex items-center justify-center h-[92px]">
+              <div class="bg-purple-50 rounded-2xl p-3 mb-4 border border-purple-100">
+                <svg viewBox="0 0 260 85" class="w-full h-20">
+                  <polygon points="20,70 90,18 160,70" fill="none" stroke="#2E1A47" stroke-width="3.5" stroke-linejoin="round" />
+                  <polygon points="90,18 160,70 230,18" fill="none" stroke="#2E1A47" stroke-width="3.5" stroke-linejoin="round" />
+                  <line x1="90" y1="18" x2="230" y2="18" stroke="#2E1A47" stroke-width="3.5" />
+                  <line x1="160" y1="70" x2="240" y2="70" stroke="#2E1A47" stroke-width="3.5" />
+                  <line x1="230" y1="18" x2="240" y2="70" stroke="#2E1A47" stroke-width="3.5" />
+                  <g fill="#F37021" stroke="#FFFFFF" stroke-width="1.5">
+                    <circle cx="20" cy="70" r="5" /><circle cx="90" cy="18" r="5" />
+                    <circle cx="160" cy="70" r="5" /><circle cx="230" cy="18" r="5" /><circle cx="240" cy="70" r="5" />
+                  </g>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-indo-purple mb-2">¿Qué es una cercha plana?</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Sistema estructural articulado de barras rectas unidas en nodos dentro de un mismo plano, que trabajan exclusivamente a fuerzas axiales (tracción o compresión).
+              </p>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: ¿Por qué cercha tipo Pratt? -->
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-purple-100 flex flex-col justify-between">
+            <div>
+              <div class="bg-orange-50/70 rounded-2xl p-3 mb-4 border border-orange-100">
+                <svg viewBox="0 0 260 85" class="w-full h-20">
+                  <line x1="20" y1="20" x2="240" y2="20" stroke="#2563EB" stroke-width="4" />
+                  <line x1="20" y1="68" x2="240" y2="68" stroke="#DC2626" stroke-width="4" />
+                  <line x1="20" y1="20" x2="20" y2="68" stroke="#2563EB" stroke-width="3" />
+                  <line x1="75" y1="20" x2="75" y2="68" stroke="#2563EB" stroke-width="3" />
+                  <line x1="130" y1="20" x2="130" y2="68" stroke="#2563EB" stroke-width="3" />
+                  <line x1="185" y1="20" x2="185" y2="68" stroke="#2563EB" stroke-width="3" />
+                  <line x1="240" y1="20" x2="240" y2="68" stroke="#2563EB" stroke-width="3" />
+                  <line x1="20" y1="20" x2="75" y2="68" stroke="#DC2626" stroke-width="3.5" />
+                  <line x1="75" y1="20" x2="130" y2="68" stroke="#DC2626" stroke-width="3.5" />
+                  <line x1="130" y1="68" x2="185" y2="20" stroke="#DC2626" stroke-width="3.5" />
+                  <line x1="185" y1="68" x2="240" y2="20" stroke="#DC2626" stroke-width="3.5" />
+                  <text x="130" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="#2E1A47">DIAGONALES AL CENTRO (+)</text>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-indo-purple mb-2">¿Por qué cercha tipo Pratt?</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Sus diagonales se inclinan hacia el centro del vano para trabajar a tracción bajo cargas gravitacionales, mientras los montantes verticales absorben la compresión, logrando gran eficiencia en cubiertas de galpones.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3: Matriz de rigidez: ¿para qué sirve? -->
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-purple-100 flex flex-col justify-between">
+            <div>
+              <div class="bg-purple-50 rounded-2xl p-3 mb-4 border border-purple-100 flex items-center justify-center h-[104px]">
                 <div class="text-center">
                   <span class="font-mono font-extrabold text-xl sm:text-2xl text-indo-purple tracking-tight block">F = K · δ</span>
-                  <span class="text-[11px] font-semibold text-indo-orange uppercase tracking-wider mt-1 block">Ensamblaje Global 36 × 36</span>
+                  <span class="text-[11px] font-semibold text-indo-orange uppercase tracking-wider mt-1 block">36 Grados de Libertad (18 Nodos)</span>
                 </div>
               </div>
-              <h3 class="font-display font-bold text-lg text-indo-purple mb-2">1. Matriz de Rigidez Global (K)</h3>
+              <h3 class="font-display font-bold text-lg text-indo-purple mb-2">Matriz de rigidez: ¿para qué sirve?</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
-                Superpone la rigidez individual de las 33 barras en un único sistema simétrico que relaciona las fuerzas externas con los desplazamientos de los 18 nodos (2 GDL por nodo).
-              </p>
-            </div>
-          </div>
-
-          <!-- Tarjeta 2: Transformación de Coordenadas -->
-          <div class="bg-white rounded-3xl p-6 shadow-sm border border-purple-100 flex flex-col justify-between">
-            <div>
-              <div class="bg-orange-50/70 rounded-2xl p-3 mb-4 border border-orange-100 flex items-center justify-center h-[92px]">
-                <div class="text-center">
-                  <span class="font-mono font-extrabold text-base sm:text-lg text-indo-purple block">k_global = Tᵀ · k_local · T</span>
-                  <span class="text-[11px] font-semibold text-indo-orange uppercase tracking-wider mt-1 block">Cosenos directores (cos θ, sin θ)</span>
-                </div>
-              </div>
-              <h3 class="font-display font-bold text-lg text-indo-purple mb-2">2. Transformación de Coordenadas</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Proyecta la rigidez axial de cada barra inclinada (diagonales a ±45° y montantes a 90°) desde su eje local hacia los ejes globales <span class="font-mono font-semibold text-indo-purple">(X, Y)</span> de toda la estructura.
-              </p>
-            </div>
-          </div>
-
-          <!-- Tarjeta 3: Condiciones de Contorno -->
-          <div class="bg-white rounded-3xl p-6 shadow-sm border border-purple-100 flex flex-col justify-between">
-            <div>
-              <div class="bg-purple-50 rounded-2xl p-3 mb-4 border border-purple-100 flex items-center justify-center h-[92px]">
-                <div class="text-center">
-                  <span class="font-mono font-extrabold text-base sm:text-lg text-indo-purple block">K (36×36) → Kff (33×33)</span>
-                  <span class="text-[11px] font-semibold text-rose-600 uppercase tracking-wider mt-1 block">Apoyo Fijo N1 · Móvil N9</span>
-                </div>
-              </div>
-              <h3 class="font-display font-bold text-lg text-indo-purple mb-2">3. Condiciones de Contorno</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Restringe los desplazamientos conocidos en los apoyos (GDL 1 y 2 en N1; GDL 18 en N9) para eliminar movimientos de cuerpo rígido y obtener una matriz libre invertible.
+                Permite relacionar de manera ordenada las fuerzas aplicadas en los nodos con los desplazamientos de la estructura (<span class="font-mono font-semibold text-indo-purple">F = K·δ</span>), facilitando el cálculo computacional de los 36 grados de libertad.
               </p>
             </div>
           </div>
@@ -485,7 +506,7 @@
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-purple-100">
           <div class="mb-4">
             <span class="text-xs font-bold uppercase tracking-wider text-indo-orange">Identificación Geométrica</span>
-            <h2 class="font-display font-extrabold text-xl text-indo-purple">Partes de una Cercha Plana Tipo Pratt</h2>
+            <h2 class="font-display font-extrabold text-xl text-indo-purple">Partes de una Cercha Plana</h2>
           </div>
 
           <div class="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200 overflow-x-auto">
@@ -572,13 +593,14 @@
           </div>
         </div>
 
-        <!-- Simulador Interactivo de Comportamiento Axial (Tracción vs Compresión) -->
+        <!-- Simulador Interactivo de Comportamiento Mecánico -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-purple-100">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
             <div>
-              <h2 class="font-display font-extrabold text-xl text-indo-purple">Simulador Axial: Tracción (+) vs. Compresión (-)</h2>
-              <p class="text-sm text-slate-500">Alterna entre vista bajo carga y vista geométrica, o selecciona un grupo de barras (<strong class="text-red-600">Rojo = Tracción +</strong> · <strong class="text-blue-600">Azul = Compresión -</strong>).</p>
+              <h2 class="font-display font-extrabold text-xl text-indo-purple">Simulador de Comportamiento Mecánico</h2>
+              <p class="text-sm text-slate-500">Alterna entre vista geométrica y comportamiento bajo carga vertical (<strong class="text-red-600">Rojo = Tracción +</strong> · <strong class="text-blue-600">Azul = Compresión -</strong>).</p>
             </div>
+            <!-- Selector de modo y filtro por componente -->
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="setTheoryMode('load')" id="btn-mode-load" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indo-orange text-white cursor-pointer transition">
                 Bajo Carga Vertical
@@ -600,7 +622,7 @@
 
           <div class="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200">
             <svg id="theory-svg" viewBox="0 0 760 265" class="w-full h-auto">
-              <!-- Flechas de carga gravitacional superior -->
+              <!-- Flechas de carga gravitacional superior (visibles en modo carga) -->
               <g id="svg-load-arrows" stroke="#DC2626" stroke-width="2.5" fill="#DC2626">
                 <line x1="220" y1="22" x2="220" y2="55" /><polygon points="220,62 215,52 225,52" />
                 <line x1="380" y1="22" x2="380" y2="55" /><polygon points="380,62 375,52 385,52" />
@@ -639,28 +661,28 @@
 
               <!-- Apoyo Fijo Izquierdo -->
               <g transform="translate(60, 190)">
-                <polygon points="0,4 -16,28 16,28" fill="#2A1446" />
-                <line x1="-22" y1="28" x2="22" y2="28" stroke="#2A1446" stroke-width="3" />
-                <text x="0" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#2A1446">Apoyo Fijo</text>
+                <polygon points="0,4 -16,28 16,28" fill="#2E1A47" />
+                <line x1="-22" y1="28" x2="22" y2="28" stroke="#2E1A47" stroke-width="3" />
+                <text x="0" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#2E1A47">Apoyo Fijo</text>
               </g>
 
               <!-- Apoyo Móvil Derecho -->
               <g transform="translate(700, 190)">
-                <polygon points="0,4 -16,24 16,24" fill="#2A1446" />
+                <polygon points="0,4 -16,24 16,24" fill="#2E1A47" />
                 <circle cx="-8" cy="29" r="4" fill="#F37021" />
                 <circle cx="8" cy="29" r="4" fill="#F37021" />
-                <line x1="-22" y1="34" x2="22" y2="34" stroke="#2A1446" stroke-width="3" />
-                <text x="0" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#2A1446">Apoyo Móvil</text>
+                <line x1="-22" y1="34" x2="22" y2="34" stroke="#2E1A47" stroke-width="3" />
+                <text x="0" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#2E1A47">Apoyo Móvil</text>
               </g>
 
               <!-- Nodos Articulados -->
-              <g fill="#FFFFFF" stroke="#2A1446" stroke-width="3">
+              <g fill="#FFFFFF" stroke="#2E1A47" stroke-width="3">
                 <circle cx="60" cy="70" r="6" /><circle cx="220" cy="70" r="6" /><circle cx="380" cy="70" r="6" /><circle cx="540" cy="70" r="6" /><circle cx="700" cy="70" r="6" />
                 <circle cx="60" cy="190" r="6" /><circle cx="220" cy="190" r="6" /><circle cx="380" cy="190" r="6" /><circle cx="540" cy="190" r="6" /><circle cx="700" cy="190" r="6" />
               </g>
             </svg>
 
-            <!-- Caja de explicación dinámica -->
+            <!-- Caja de explicación dinámica al hacer clic en un grupo -->
             <div id="part-explanation-box" class="mt-3 p-3.5 rounded-2xl bg-white border border-purple-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
               <span id="part-explanation-text" class="font-medium text-slate-700">
                 <strong>Vista general:</strong> Bajo cargas verticales descendentes, la cercha tipo Pratt distribuye esfuerzos axiales puros sin flexión en sus barras.
@@ -675,13 +697,13 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- MÓDULO 02: METODOLOGÍA, VISITA TÉCNICA Y UBICACIÓN EN GOOGLE MAPS -->
+      <!-- MÓDULO 02: CONTEXTUALIZACIÓN, METODOLOGÍA, UBICACIÓN Y GALERÍA    -->
       <!-- ================================================================= -->
       <section id="view-mod2" class="view-section hidden module-enter space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span class="text-xs font-extrabold uppercase tracking-widest text-indo-orange">Módulo 02 · Caso Real & Modelación</span>
-            <h1 class="font-display font-black text-2xl sm:text-3xl text-indo-purple">Metodología y Visita Técnica</h1>
+            <h1 class="font-display font-black text-2xl sm:text-3xl text-indo-purple">Contextualización y Metodología del Proyecto</h1>
           </div>
           <button onclick="goToView('mod3')" class="bg-indo-orange hover:bg-indo-orangeLight text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition cursor-pointer">
             Siguiente: Programa & QR →
@@ -694,36 +716,99 @@
             <span class="text-xs font-black text-indo-orange uppercase">Etapa 01 · Campo</span>
             <h3 class="font-display font-bold text-base text-indo-purple mt-1">Visita Técnica a Obra</h3>
             <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Inspección del Mercado Intercultural de Pilahuín (Ambato) para relevar la tipología real de cerchas metálicas de cubierta.
+              Inspección del Mercado Intercultural de Pilahuín en horas fuera de clase para observar el montaje real de cerchas metálicas de cubierta.
             </p>
           </div>
           <div class="bg-white rounded-2xl p-5 border-l-4 border-indo-orange shadow-sm">
-            <span class="text-xs font-black text-indo-orange uppercase">Etapa 02 · Geometría</span>
-            <h3 class="font-display font-bold text-base text-indo-purple mt-1">Parametrización 2D</h3>
+            <span class="text-xs font-black text-indo-orange uppercase">Etapa 02 · Dimensiones</span>
+            <h3 class="font-display font-bold text-base text-indo-purple mt-1">Geometría del Modelo Académico</h3>
             <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Definición del modelo: luz libre <strong>5.60 m</strong>, altura <strong>0.70 m</strong>, 8 paños de 0.70 m, 18 nodos y 33 barras.
+              Definición de parámetros: luz libre <strong>5.60 m</strong>, altura <strong>0.70 m</strong>, 8 paños de 0.70 m, 18 nodos y 33 barras.
             </p>
           </div>
           <div class="bg-white rounded-2xl p-5 border-l-4 border-indo-purple shadow-sm">
             <span class="text-xs font-black text-indo-orange uppercase">Etapa 03 · Planos</span>
-            <h3 class="font-display font-bold text-base text-indo-purple mt-1">Digitalización AutoCAD</h3>
+            <h3 class="font-display font-bold text-base text-indo-purple mt-1">Digitalización en AutoCAD</h3>
             <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Numeración ordenada de nodos (<span class="font-mono">N1–N18</span>) y barras (<span class="font-mono">B1–B33</span>) con apoyos fijo en N1 y móvil en N9.
+              Trazado a escala y numeración ordenada de nodos (<span class="font-mono">N1–N18</span>) y barras (<span class="font-mono">B1–B33</span>) con apoyos fijo en N1 y móvil en N9.
             </p>
           </div>
           <div class="bg-white rounded-2xl p-5 border-l-4 border-indo-orange shadow-sm">
-            <span class="text-xs font-black text-indo-orange uppercase">Etapa 04 · Software</span>
-            <h3 class="font-display font-bold text-base text-indo-purple mt-1">Ensamblaje Matricial</h3>
+            <span class="text-xs font-black text-indo-orange uppercase">Etapa 04 · Cálculo</span>
+            <h3 class="font-display font-bold text-base text-indo-purple mt-1">Simulación en Software</h3>
             <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Cálculo automatizado de las 33 matrices locales (<span class="font-mono">4×4</span>) y ensamblaje de la matriz global <span class="font-mono">K (36×36)</span>.
+              Programa propio para calcular automáticamente las 33 matrices locales (<span class="font-mono">4×4</span>) y ensamblar la matriz global de <span class="font-mono">36×36</span>.
             </p>
           </div>
         </div>
 
-        <!-- TARJETA PROMINENTE "NUESTRA UBICACIÓN" CON MAPA CLICABLE + GALERÍA FOTOGRÁFICA -->
+        <!-- Visor Técnico Interactivo del Modelo Geométrico + Tabla Compacta de Datos -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-purple-100 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-extrabold text-xl text-indo-purple">Esquema Estructural Parametrizado (18 Nodos · 33 Barras)</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Filtra por grupo de barras o visualiza cotas y reacciones en apoyos.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl self-start">
+              <button onclick="updateTrussView('bars', 'all')" class="truss-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indo-purple text-white transition cursor-pointer" data-mode="bars" data-group="all">
+                Todas (B1–B33)
+              </button>
+              <button onclick="updateTrussView('bars', 'bottom')" class="truss-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-indo-purple transition cursor-pointer" data-mode="bars" data-group="bottom">
+                Cordón Inf. (B1–B8)
+              </button>
+              <button onclick="updateTrussView('bars', 'top')" class="truss-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-indo-purple transition cursor-pointer" data-mode="bars" data-group="top">
+                Cordón Sup. (B9–B16)
+              </button>
+              <button onclick="updateTrussView('bars', 'vert')" class="truss-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-indo-purple transition cursor-pointer" data-mode="bars" data-group="vert">
+                Montantes (B17–B25)
+              </button>
+              <button onclick="updateTrussView('bars', 'diag')" class="truss-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-indo-purple transition cursor-pointer" data-mode="bars" data-group="diag">
+                Diagonales (B26–B33)
+              </button>
+              <button onclick="updateTrussView('dims', 'all')" class="truss-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-indo-purple transition cursor-pointer" data-mode="dims" data-group="all">
+                Cotas y Reacciones
+              </button>
+            </div>
+          </div>
+
+          <!-- SVG Técnico de alta precisión -->
+          <div class="w-full overflow-x-auto bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <svg id="model-truss-svg" viewBox="0 0 980 300" class="w-full min-w-[720px] h-auto"></svg>
+          </div>
+
+          <!-- Tabla Compacta de Datos Geométricos -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-1 text-center">
+            <div class="bg-purple-50/70 rounded-xl p-3 border border-purple-100">
+              <span class="text-[10px] font-bold uppercase text-slate-500 block">Luz Libre (L)</span>
+              <span class="font-display font-extrabold text-sm text-indo-purple">5.60 m</span>
+            </div>
+            <div class="bg-purple-50/70 rounded-xl p-3 border border-purple-100">
+              <span class="text-[10px] font-bold uppercase text-slate-500 block">Altura (H)</span>
+              <span class="font-display font-extrabold text-sm text-indo-purple">0.70 m</span>
+            </div>
+            <div class="bg-purple-50/70 rounded-xl p-3 border border-purple-100">
+              <span class="text-[10px] font-bold uppercase text-slate-500 block">Paños</span>
+              <span class="font-display font-extrabold text-sm text-indo-purple">8 × 0.70 m</span>
+            </div>
+            <div class="bg-purple-50/70 rounded-xl p-3 border border-purple-100">
+              <span class="text-[10px] font-bold uppercase text-slate-500 block">Diagonales (45°)</span>
+              <span class="font-display font-extrabold text-sm text-indo-orange">0.99 m</span>
+            </div>
+            <div class="bg-purple-50/70 rounded-xl p-3 border border-purple-100">
+              <span class="text-[10px] font-bold uppercase text-slate-500 block">Topología</span>
+              <span class="font-display font-extrabold text-sm text-indo-purple">18 Nodos · 33 Barras</span>
+            </div>
+            <div class="bg-purple-50/70 rounded-xl p-3 border border-purple-100">
+              <span class="text-[10px] font-bold uppercase text-slate-500 block">Apoyos</span>
+              <span class="font-display font-extrabold text-sm text-indo-purple">Fijo N1 · Móvil N9</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA PROFESIONAL "NUESTRA UBICACIÓN" CON MAPA CLICABLE + GALERÍA FOTOGRÁFICA -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-purple-100 space-y-8">
 
-          <!-- Bloque "Nuestra ubicación" con dirección exacta y enlace clicable a https://maps.app.goo.gl/ECuZPFc2we6TgEuj9 -->
+          <!-- Bloque "Nuestra ubicación" estilo tarjeta web con mapa embebido y clic directo a Google Maps -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch bg-slate-50 rounded-3xl p-5 sm:p-6 border border-slate-200">
             <!-- Columna de Información de Ubicación -->
             <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
@@ -734,10 +819,10 @@
                   </svg>
                   <span>Nuestra ubicación</span>
                 </div>
-                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-indo-purple leading-tight">
+                <h3 class="font-display font-extrabold text-xl sm:text-2xl text-indo-purple leading-tight">
                   Nuestra ubicación · Visita Técnica a Obra
-                </h2>
-                <p class="text-sm font-bold text-slate-800 mt-3">
+                </h3>
+                <p class="text-sm font-semibold text-slate-800 mt-3">
                   Mercado Intercultural de Pilahuín
                 </p>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
@@ -746,7 +831,7 @@
               </div>
 
               <div class="space-y-2.5 pt-2">
-                <a href="https://maps.app.goo.gl/ECuZPFc2we6TgEuj9" target="_blank" rel="noopener noreferrer" class="w-full bg-indo-orange hover:bg-indo-orangeLight text-white font-display font-extrabold text-xs uppercase tracking-wider px-5 py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                <a href="https://maps.app.goo.gl/TFg2XbnE3MCmPDzf9" target="_blank" rel="noopener noreferrer" class="w-full bg-indo-orange hover:bg-indo-orangeLight text-white font-display font-extrabold text-xs uppercase tracking-wider px-5 py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -761,17 +846,18 @@
             </div>
 
             <!-- Columna de Mapa Visual Embebido + Tarjeta Clicable Directa -->
-            <div class="lg:col-span-7 relative min-h-[250px] sm:min-h-[280px] rounded-2xl overflow-hidden border-2 border-purple-200 shadow-inner group">
+            <div class="lg:col-span-7 relative min-h-[240px] sm:min-h-[270px] rounded-2xl overflow-hidden border-2 border-purple-200 shadow-inner group">
+              <!-- Mapa embebido centrado en Pilahuín, Ambato -->
               <iframe
-                title="Mapa Mercado Intercultural de Pilahuín, Parroquia Pilahuín, Cantón Ambato, Tungurahua"
-                src="https://maps.google.com/maps?q=Mercado%20Intercultural%20de%20Pilahuin%2C%20Ambato%2C%20Tungurahua%2C%20Ecuador&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                class="w-full h-full min-h-[250px] sm:min-h-[280px] border-0 pointer-events-none"
+                title="Mapa Mercado Intercultural de Pilahuín, Ambato"
+                src="https://maps.google.com/maps?q=Mercado%20Intercultural%20de%20Pilahuin%2C%20Ambato%2C%20Ecuador&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full min-h-[240px] sm:min-h-[270px] border-0 pointer-events-none"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade">
               </iframe>
 
               <!-- Enlace clicable superpuesto que abre el enlace exacto compartido -->
-              <a href="https://maps.app.goo.gl/ECuZPFc2we6TgEuj9" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación exacta del Mercado Intercultural de Pilahuín en Google Maps" class="absolute inset-0 bg-indo-purpleDark/10 group-hover:bg-indo-purpleDark/25 transition flex items-end justify-between p-4">
+              <a href="https://maps.app.goo.gl/TFg2XbnE3MCmPDzf9" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación exacta del Mercado Intercultural de Pilahuín en Google Maps" class="absolute inset-0 bg-indo-purpleDark/10 group-hover:bg-indo-purpleDark/25 transition flex items-end justify-between p-4">
                 <div class="bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-lg border border-purple-100 flex items-center gap-3">
                   <span class="w-8 h-8 rounded-lg bg-indo-orange text-white flex items-center justify-center shrink-0">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -780,7 +866,7 @@
                   </span>
                   <div class="text-left">
                     <p class="font-display font-extrabold text-xs text-indo-purple">Mercado Intercultural de Pilahuín</p>
-                    <p class="text-[11px] text-slate-600">Parroquia Pilahuín, Cantón Ambato · Tungurahua</p>
+                    <p class="text-[11px] text-slate-600">Pilahuín, Ambato · Tungurahua</p>
                   </div>
                 </div>
                 <span class="bg-indo-purple text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow group-hover:bg-indo-orange transition">
@@ -790,7 +876,7 @@
             </div>
           </div>
 
-          <!-- Galería Fotográfica de la Visita Técnica (Rutas relativas: assets/obra-1.jpg, obra-2.jpg, obra-3.jpg) -->
+          <!-- Galería Fotográfica de la Visita Técnica (Rutas relativas limpias: assets/obra-1.jpg, obra-2.jpg, obra-3.jpg) -->
           <div>
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
@@ -814,7 +900,7 @@
               <!-- Foto 1 -->
               <div onclick="openLightbox(0)" class="group cursor-pointer bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:border-indo-orange shadow-sm hover:shadow-lg transition">
                 <div class="aspect-[4/3] overflow-hidden bg-indo-purpleDark relative">
-                  <img id="gallery-img-0" src="assets/obra-1.jpg" onerror="this.src='https://placehold.co/800x600/2A1446/FFFFFF?text=assets%2Fobra-1.jpg%0AEquipo+en+Mercado+de+Pilahuin'" alt="Equipo de estudiantes en el Mercado Intercultural de Pilahuín" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                  <img id="gallery-img-0" src="assets/obra-1.jpg" onerror="this.src='https://placehold.co/800x600/2E1A47/FFFFFF?text=assets%2Fobra-1.jpg%0AEquipo+en+Mercado+de+Pilahuin'" alt="Equipo de estudiantes en el Mercado Intercultural de Pilahuín" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                   <span class="absolute bottom-2 right-2 bg-indo-purple/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg backdrop-blur-sm">Ampliar 🔍</span>
                 </div>
                 <div class="p-4">
@@ -826,7 +912,7 @@
               <!-- Foto 2 -->
               <div onclick="openLightbox(1)" class="group cursor-pointer bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:border-indo-orange shadow-sm hover:shadow-lg transition">
                 <div class="aspect-[4/3] overflow-hidden bg-indo-purpleDark relative">
-                  <img id="gallery-img-1" src="assets/obra-2.jpg" onerror="this.src='https://placehold.co/800x600/2A1446/FFFFFF?text=assets%2Fobra-2.jpg%0ACubierta+Metalica+y+Naves'" alt="Vista panorámica de la cubierta metálica y naves en construcción" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                  <img id="gallery-img-1" src="assets/obra-2.jpg" onerror="this.src='https://placehold.co/800x600/2E1A47/FFFFFF?text=assets%2Fobra-2.jpg%0ACubierta+Metalica+y+Naves'" alt="Vista panorámica de la cubierta metálica y naves en construcción" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                   <span class="absolute bottom-2 right-2 bg-indo-purple/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg backdrop-blur-sm">Ampliar 🔍</span>
                 </div>
                 <div class="p-4">
@@ -838,7 +924,7 @@
               <!-- Foto 3 -->
               <div onclick="openLightbox(2)" class="group cursor-pointer bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:border-indo-orange shadow-sm hover:shadow-lg transition">
                 <div class="aspect-[4/3] overflow-hidden bg-indo-purpleDark relative">
-                  <img id="gallery-img-2" src="assets/obra-3.jpg" onerror="this.src='https://placehold.co/800x600/2A1446/FFFFFF?text=assets%2Fobra-3.jpg%0AIzaje+de+Cercha+Pratt+en+Obra'" alt="Izaje y montaje con grúa de cercha metálica tipo Pratt sobre columnas tubulares" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                  <img id="gallery-img-2" src="assets/obra-3.jpg" onerror="this.src='https://placehold.co/800x600/2E1A47/FFFFFF?text=assets%2Fobra-3.jpg%0AIzaje+de+Cercha+Pratt+en+Obra'" alt="Izaje y montaje con grúa de cercha metálica tipo Pratt sobre columnas tubulares" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                   <span class="absolute bottom-2 right-2 bg-indo-purple/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg backdrop-blur-sm">Ampliar 🔍</span>
                 </div>
                 <div class="p-4">
@@ -853,15 +939,15 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- MÓDULO 03: PROGRAMA COMPUTACIONAL & ACCESO QR (GITHUB PAGES)      -->
+      <!-- MÓDULO 03: PROGRAMA WEB Y CÓDIGO QR FUNCIONAL (GITHUB PAGES)      -->
       <!-- ================================================================= -->
       <section id="view-mod3" class="view-section hidden module-enter space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span class="text-xs font-extrabold uppercase tracking-widest text-indo-orange">Módulo 03 · Herramienta Computacional</span>
-            <h1 class="font-display font-black text-2xl sm:text-3xl text-indo-purple">Programa Computacional & Acceso QR</h1>
+            <h1 class="font-display font-black text-2xl sm:text-3xl text-indo-purple">Programa Web & Acceso por Código QR</h1>
           </div>
-          <button onclick="goToView('mod4')" class="bg-indo-purple hover:bg-indo-purpleMid text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition cursor-pointer">
+          <button onclick="goToView('mod4')" class="bg-indo-purple hover:bg-indo-purpleLight text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition cursor-pointer">
             Siguiente: Resultados →
           </button>
         </div>
@@ -879,7 +965,7 @@
             </div>
 
             <p class="font-display font-bold text-sm mt-4 text-white">
-              Calculadora Matricial de Cercha Pratt 2D
+              Calculadora Matricial de Cercha Pratt
             </p>
             <p class="font-mono text-[11px] text-orange-300 break-all mt-1 px-2">
               https://javier2008auca-ux.github.io/Cercha-matriz-de-rigidez/
@@ -904,7 +990,7 @@
                 ¿Cómo funciona nuestro programa de Análisis Matricial?
               </h2>
               <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                Desarrollamos una aplicación web interactiva que automatiza el ensamblaje matricial de la cercha Pratt 2D, evitando errores manuales al trabajar con 36 grados de libertad simultáneos.
+                Desarrollamos una aplicación web interactiva que automatiza el ensamblaje matricial de la cercha Pratt, evitando errores manuales al trabajar con 36 grados de libertad simultáneos.
               </p>
             </div>
 
@@ -918,7 +1004,7 @@
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
                 <h4 class="font-display font-bold text-sm text-indo-purple">2. Matrices Locales (4×4)</h4>
                 <p class="text-xs text-slate-600 mt-1">
-                  Calcula los cosenos directores (<span class="font-mono">cos θ, sin θ</span>) y longitudes de cada una de las 33 barras para construir su matriz transformada al sistema global.
+                  Calcula los cosenos directores (<span class="font-mono">cos θ, sin θ</span>) y longitudes de cada una de las 33 barras para construir su matriz de rigidez transformada al sistema global.
                 </p>
               </div>
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
@@ -930,7 +1016,7 @@
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
                 <h4 class="font-display font-bold text-sm text-indo-purple">4. Sistema Reducido Kff (33×33)</h4>
                 <p class="text-xs text-slate-600 mt-1">
-                  Obtiene la submatriz libre definida positiva <span class="font-mono">Kff</span> lista para resolver desplazamientos nodales, reacciones y esfuerzos axiales.
+                  Obtiene la submatriz libre definida positiva <span class="font-mono">Kff</span> lista para resolver desplazamientos nodales, reacciones y esfuerzos de tracción/compresión.
                 </p>
               </div>
             </div>
@@ -939,51 +1025,17 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- MÓDULO 04: EXPLORADOR DE RESULTADOS Y MATRIZ GLOBAL K (36×36)     -->
+      <!-- MÓDULO 04: RESULTADOS Y EXPLORADOR DE MATRIZ DE RIGIDEZ GLOBAL    -->
       <!-- ================================================================= -->
       <section id="view-mod4" class="view-section hidden module-enter space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span class="text-xs font-extrabold uppercase tracking-widest text-indo-orange">Módulo 04 · Resultados Numéricos</span>
-            <h1 class="font-display font-black text-2xl sm:text-3xl text-indo-purple">Explorador de Resultados y Matriz Global K</h1>
+            <h1 class="font-display font-black text-2xl sm:text-3xl text-indo-purple">Ensamblaje de la Matriz Global y Verificaciones</h1>
           </div>
           <button onclick="goToView('mod5')" class="bg-indo-orange hover:bg-indo-orangeLight text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition cursor-pointer">
             Siguiente: Conclusiones →
           </button>
-        </div>
-
-        <!-- Visor Interactivo de la Cercha Pratt 2D (18 Nodos · 33 Barras · 36 GDL) -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-purple-100 space-y-5">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <h2 class="font-display font-extrabold text-xl text-indo-purple">Diagrama Interactivo de la Cercha Pratt 2D (18 Nodos · 36 GDL)</h2>
-              <p class="text-xs sm:text-sm text-slate-500">Filtra por grupo de barras o inspecciona las cotas y reacciones de apoyo.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl self-start">
-              <button onclick="updateTrussView('bars', 'all')" class="truss-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indo-purple text-white transition cursor-pointer" data-mode="bars" data-group="all">
-                Todas (B1–B33)
-              </button>
-              <button onclick="updateTrussView('bars', 'bottom')" class="truss-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-indo-purple transition cursor-pointer" data-mode="bars" data-group="bottom">
-                Cordón Inf. (B1–B8)
-              </button>
-              <button onclick="updateTrussView('bars', 'top')" class="truss-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-indo-purple transition cursor-pointer" data-mode="bars" data-group="top">
-                Cordón Sup. (B9–B16)
-              </button>
-              <button onclick="updateTrussView('bars', 'vert')" class="truss-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-indo-purple transition cursor-pointer" data-mode="bars" data-group="vert">
-                Montantes (B17–B25)
-              </button>
-              <button onclick="updateTrussView('bars', 'diag')" class="truss-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-indo-purple transition cursor-pointer" data-mode="bars" data-group="diag">
-                Diagonales (B26–B33)
-              </button>
-              <button onclick="updateTrussView('dims', 'all')" class="truss-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-indo-purple transition cursor-pointer" data-mode="dims" data-group="all">
-                Cotas y Reacciones
-              </button>
-            </div>
-          </div>
-
-          <div class="w-full overflow-x-auto bg-slate-50 rounded-2xl p-4 border border-slate-200">
-            <svg id="model-truss-svg" viewBox="0 0 980 300" class="w-full min-w-[720px] h-auto"></svg>
-          </div>
         </div>
 
         <!-- KPIs Numéricos Clave -->
@@ -1021,9 +1073,6 @@
               <button onclick="switchResultTab('matrix')" id="tab-btn-matrix" class="res-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-indo-purple text-white cursor-pointer">
                 Matriz Global K̃ (36×36)
               </button>
-              <button onclick="switchResultTab('elements')" id="tab-btn-elements" class="res-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-700 hover:bg-purple-100 cursor-pointer">
-                Bloques por Barra (4×4)
-              </button>
               <button onclick="switchResultTab('bars')" id="tab-btn-bars" class="res-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-700 hover:bg-purple-100 cursor-pointer">
                 33 Barras & Conectividad
               </button>
@@ -1057,19 +1106,7 @@
             </div>
           </div>
 
-          <!-- PESTAÑA 2: INSPECTOR DE BLOQUE LOCAL POR ELEMENTO (4×4) -->
-          <div id="res-tab-elements" class="hidden space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-purple-50/70 p-4 rounded-2xl border border-purple-100">
-              <div>
-                <h4 class="font-display font-bold text-sm text-indo-purple">Matriz de Rigidez Local Transformada (k̃_e = k_e / k)</h4>
-                <p class="text-xs text-slate-600 mt-0.5">Selecciona una barra para visualizar su aporte 4×4 y los GDL donde se ensambla dentro de K.</p>
-              </div>
-              <select id="bar-selector" onchange="renderElementBlock()" class="bg-white border border-purple-200 text-indo-purple font-mono font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indo-orange cursor-pointer"></select>
-            </div>
-            <div id="element-block-container" class="overflow-x-auto"></div>
-          </div>
-
-          <!-- PESTAÑA 3: TABLA DE LAS 33 BARRAS -->
+          <!-- PESTAÑA 2: TABLA DE LAS 33 BARRAS -->
           <div id="res-tab-bars" class="hidden overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
@@ -1121,7 +1158,7 @@
             </table>
           </div>
 
-          <!-- PESTAÑA 4: TABLA DE COORDENADAS DE LOS 18 NODOS -->
+          <!-- PESTAÑA 3: TABLA DE COORDENADAS DE LOS 18 NODOS -->
           <div id="res-tab-nodes" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <h4 class="font-display font-bold text-sm text-indo-purple mb-2">Cordón Inferior (N1 – N9 · Y = 0.00 m)</h4>
@@ -1177,15 +1214,15 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- MÓDULO 05: CONCLUSIONES Y CIERRE (SIN BLOQUE DE RECOMENDACIONES)  -->
+      <!-- MÓDULO 05: CONCLUSIONES Y RECOMENDACIONES HUMANIZADAS             -->
       <!-- ================================================================= -->
       <section id="view-mod5" class="view-section hidden module-enter space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span class="text-xs font-extrabold uppercase tracking-widest text-indo-orange">Módulo 05 · Síntesis Final</span>
-            <h1 class="font-display font-black text-2xl sm:text-3xl text-indo-purple">Conclusiones y Cierre</h1>
+            <h1 class="font-display font-black text-2xl sm:text-3xl text-indo-purple">Conclusiones y Recomendaciones</h1>
           </div>
-          <button onclick="goToView('menu')" class="bg-indo-purple hover:bg-indo-purpleMid text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition cursor-pointer">
+          <button onclick="goToView('menu')" class="bg-indo-purple hover:bg-indo-purpleLight text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition cursor-pointer">
             Volver al Menú Principal
           </button>
         </div>
@@ -1212,7 +1249,7 @@
             <span class="inline-flex w-8 h-8 rounded-lg bg-indo-purple text-white font-display font-black text-sm items-center justify-center">03</span>
             <h3 class="font-display font-extrabold text-lg text-indo-purple">Del trazado geométrico al sistema numérico</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              Confirmamos que numerar con exactitud los 18 nodos, definir las coordenadas en plano y ubicar bien los apoyos garantiza que la matriz global de <span class="font-mono font-bold text-indo-purple">36×36</span> sea simétrica y estable al reducirla a <span class="font-mono font-bold text-indo-purple">33×33</span>.
+              Confirmamos que numerar con exactitud los 18 nodos, definir las coordenadas en AutoCAD y ubicar bien los apoyos garantiza que la matriz global de <span class="font-mono font-bold text-indo-purple">36×36</span> sea simétrica y estable al reducirla a <span class="font-mono font-bold text-indo-purple">33×33</span>.
             </p>
           </div>
 
@@ -1225,7 +1262,7 @@
           </div>
         </div>
 
-        <!-- Banner Institucional de Agradecimiento y Cierre -->
+        <!-- Banner de Cierre Institucional -->
         <div class="bg-gradient-to-r from-indo-purpleDark via-indo-purple to-indo-purpleDark text-white rounded-3xl p-8 text-center shadow-xl border-b-4 border-indo-orange">
           <p class="text-xs font-bold uppercase tracking-widest text-indo-orange mb-2">Universidad Tecnológica Indoamérica · Ingeniería Civil</p>
           <h2 class="font-display font-black text-2xl sm:text-3xl uppercase">¡Muchas Gracias por su Atención!</h2>
@@ -1235,10 +1272,10 @@
           <p class="text-xs text-purple-300 mt-1">Docente: Ing. Fabiana Cunalata · Ambato, Ecuador · 2026</p>
           <div class="mt-6 flex flex-wrap justify-center gap-3">
             <button onclick="showCover()" class="bg-white text-indo-purple hover:bg-orange-50 font-display font-extrabold text-xs uppercase tracking-wider px-5 py-3 rounded-xl transition cursor-pointer">
-              Volver a la portada
+              Volver a la Portada
             </button>
             <button onclick="goToView('mod3')" class="bg-indo-orange hover:bg-indo-orangeLight text-white font-display font-extrabold text-xs uppercase tracking-wider px-5 py-3 rounded-xl transition cursor-pointer">
-              Ver código QR del programa
+              Ver Código QR del Programa
             </button>
           </div>
         </div>
@@ -1248,7 +1285,7 @@
 
     <!-- Pie de Página Global -->
     <footer class="bg-white border-t border-purple-100 py-4 px-6 text-center text-xs text-slate-500">
-      © 2026 Michael Aucatoma · Universidad Tecnológica Indoamérica · Facultad de Ingenierías · Ingeniería Civil (Ambato, Ecuador).
+      Universidad Tecnológica Indoamérica · Facultad de Ingenierías · Análisis Numérico (2026) · Equipo: Michael Aucatoma, Esteban Ñauñay, Mateo García, Jonathan Chalán.
     </footer>
   </div>
 
@@ -1474,6 +1511,8 @@
     }
 
     // 3. MÓDULO 01: SIMULADOR INTERACTIVO DE COMPORTAMIENTO MECÁNICO
+    let currentTheoryMode = 'load';
+
     const partDescriptions = {
       all: '<strong>Vista general:</strong> Bajo cargas verticales descendentes, la cercha tipo Pratt distribuye esfuerzos axiales puros sin flexión en sus barras.',
       top: '<strong>Cordón Superior (Compresión -):</strong> Recibe las correas de cubierta y se acorta al resistir la flexión global de la cercha.',
@@ -1483,6 +1522,7 @@
     };
 
     function setTheoryMode(mode) {
+      currentTheoryMode = mode;
       const btnLoad = document.getElementById('btn-mode-load');
       const btnGeom = document.getElementById('btn-mode-geom');
       const arrows = document.getElementById('svg-load-arrows');
@@ -1516,13 +1556,13 @@
 
         arrows.style.display = 'none';
         lineTop.setAttribute('stroke', '#16A34A');
-        lineBot.setAttribute('stroke', '#2A1446');
+        lineBot.setAttribute('stroke', '#2E1A47');
         gVert.setAttribute('stroke', '#64748B');
         gDiag.setAttribute('stroke', '#F37021');
         lblTop.textContent = 'CORDÓN SUPERIOR (GEOMETRÍA)';
         lblTop.setAttribute('fill', '#15803D');
         lblBot.textContent = 'CORDÓN INFERIOR (GEOMETRÍA)';
-        lblBot.setAttribute('fill', '#2A1446');
+        lblBot.setAttribute('fill', '#2E1A47');
       }
     }
 
@@ -1550,7 +1590,7 @@
       document.getElementById('part-explanation-text').innerHTML = partDescriptions[part] || partDescriptions.all;
     }
 
-    // 4. DATOS DE LA CERCHA PRATT 2D (18 NODOS · 33 BARRAS · 36 GDL)
+    // 4. MÓDULO 02: DIBUJO SVG DE LA CERCHA REAL (18 NODOS Y 33 BARRAS) CON FILTROS
     const nodesData = [];
     for (let i = 0; i < 9; i++) {
       nodesData.push({ id: i + 1, x: +(i * 0.7).toFixed(2), y: 0.00 });
@@ -1625,8 +1665,8 @@
       // Apoyo Fijo en N1 (Rx1, Ry1)
       const n1X = mapX(0), n1Y = mapY(0);
       html += `
-        <polygon points="${n1X},${n1Y + 6} ${n1X - 14},${n1Y + 26} ${n1X + 14},${n1Y + 26}" fill="#2A1446" />
-        <line x1="${n1X - 20}" y1="${n1Y + 26}" x2="${n1X + 20}" y2="${n1Y + 26}" stroke="#2A1446" stroke-width="2.5" />
+        <polygon points="${n1X},${n1Y + 6} ${n1X - 14},${n1Y + 26} ${n1X + 14},${n1Y + 26}" fill="#2E1A47" />
+        <line x1="${n1X - 20}" y1="${n1Y + 26}" x2="${n1X + 20}" y2="${n1Y + 26}" stroke="#2E1A47" stroke-width="2.5" />
       `;
       if (mode === 'dims') {
         html += `
@@ -1643,10 +1683,10 @@
       // Apoyo Móvil en N9 (Ry9)
       const n9X = mapX(5.6), n9Y = mapY(0);
       html += `
-        <polygon points="${n9X},${n9Y + 6} ${n9X - 14},${n9Y + 22} ${n9X + 14},${n9Y + 22}" fill="#2A1446" />
+        <polygon points="${n9X},${n9Y + 6} ${n9X - 14},${n9Y + 22} ${n9X + 14},${n9Y + 22}" fill="#2E1A47" />
         <circle cx="${n9X - 7}" cy="${n9Y + 26}" r="3.5" fill="#F37021" />
         <circle cx="${n9X + 7}" cy="${n9Y + 26}" r="3.5" fill="#F37021" />
-        <line x1="${n9X - 20}" y1="${n9Y + 30}" x2="${n9X + 20}" y2="${n9Y + 30}" stroke="#2A1446" stroke-width="2.5" />
+        <line x1="${n9X - 20}" y1="${n9Y + 30}" x2="${n9X + 20}" y2="${n9Y + 30}" stroke="#2E1A47" stroke-width="2.5" />
       `;
       if (mode === 'dims') {
         html += `
@@ -1659,16 +1699,16 @@
       // Cotas geométricas si mode === 'dims'
       if (mode === 'dims') {
         html += `
-          <line x1="42" y1="${mapY(0.7)}" x2="42" y2="${mapY(0)}" stroke="#2A1446" stroke-width="1.5" />
-          <text x="34" y="${(mapY(0.7) + mapY(0)) / 2}" text-anchor="middle" transform="rotate(-90, 34, ${(mapY(0.7) + mapY(0)) / 2})" font-size="11" font-weight="800" fill="#2A1446">H = 0.70 m</text>
+          <line x1="42" y1="${mapY(0.7)}" x2="42" y2="${mapY(0)}" stroke="#2E1A47" stroke-width="1.5" />
+          <text x="34" y="${(mapY(0.7) + mapY(0)) / 2}" text-anchor="middle" transform="rotate(-90, 34, ${(mapY(0.7) + mapY(0)) / 2})" font-size="11" font-weight="800" fill="#2E1A47">H = 0.70 m</text>
         `;
         for (let i = 0; i < 8; i++) {
           const cx = mapX(i * 0.7 + 0.35);
           html += `<text x="${cx}" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">0.70 m</text>`;
         }
         html += `
-          <line x1="${n1X}" y1="274" x2="${n9X}" y2="274" stroke="#2A1446" stroke-width="2" />
-          <text x="${(n1X + n9X) / 2}" y="268" text-anchor="middle" font-size="12" font-weight="900" fill="#2A1446">Luz Libre Total L = 5.60 m (8 paños)</text>
+          <line x1="${n1X}" y1="274" x2="${n9X}" y2="274" stroke="#2E1A47" stroke-width="2" />
+          <text x="${(n1X + n9X) / 2}" y="268" text-anchor="middle" font-size="12" font-weight="900" fill="#2E1A47">Luz Libre Total L = 5.60 m (8 paños)</text>
         `;
       }
 
@@ -1681,7 +1721,7 @@
         const adjY = (n.id === 1 || n.id === 9) ? cy + 18 : labelY;
 
         html += `
-          <circle cx="${cx}" cy="${cy}" r="5.5" fill="#FFFFFF" stroke="#2A1446" stroke-width="2.5" />
+          <circle cx="${cx}" cy="${cy}" r="5.5" fill="#FFFFFF" stroke="#2E1A47" stroke-width="2.5" />
           <text x="${labelX}" y="${adjY}" text-anchor="middle" font-size="11" font-weight="800" fill="#1E1B2E">N${n.id}</text>
         `;
       });
@@ -1702,7 +1742,7 @@
       renderModelTrussSVG(mode, group);
     }
 
-    // 4B. GALERÍA FOTOGRÁFICA Y LIGHTBOX DE LA VISITA TÉCNICA
+    // 4B. GALERÍA FOTOGRÁFICA Y LIGHTBOX DE LA VISITA TÉCNICA (Rutas relativas assets/obra-1..3.jpg)
     const galleryItems = [
       {
         src: 'assets/obra-1.jpg',
@@ -1763,7 +1803,7 @@
           text: githubUrl,
           width: 184,
           height: 184,
-          colorDark: '#2A1446',
+          colorDark: '#2E1A47',
           colorLight: '#FFFFFF',
           correctLevel: QRCode.CorrectLevel.H
         });
@@ -1790,48 +1830,42 @@
     }
 
     // 6. MÓDULO 04: ENSAMBLAJE MATEMÁTICO REAL DE LA MATRIZ GLOBAL ADIMENSIONAL K̃ (36×36)
-    function getBarLocalData(barIdx) {
-      const b = barsData[barIdx];
-      const n1 = nodesData[b[0] - 1];
-      const n2 = nodesData[b[1] - 1];
-      const dx = n2.x - n1.x;
-      const dy = n2.y - n1.y;
-      const L = Math.hypot(dx, dy);
-      const a = 0.70;
-      const c = dx / L;
-      const s = dy / L;
-      const factor = a / L;
-
-      const c2 = c * c * factor;
-      const s2 = s * s * factor;
-      const cs = c * s * factor;
-
-      const kLocal = [
-        [ c2,  cs, -c2, -cs],
-        [ cs,  s2, -cs, -s2],
-        [-c2, -cs,  c2,  cs],
-        [-cs, -s2,  cs,  s2]
-      ];
-
-      const dofs = [
-        (n1.id - 1) * 2 + 1,
-        (n1.id - 1) * 2 + 2,
-        (n2.id - 1) * 2 + 1,
-        (n2.id - 1) * 2 + 2
-      ];
-
-      return { id: barIdx + 1, n1, n2, L, c, s, kLocal, dofs };
-    }
-
     function assembleNormalizedStiffnessMatrix() {
       const nDOF = 36;
       const K = Array.from({ length: nDOF }, () => Array(nDOF).fill(0));
+      const a = 0.70;
 
-      barsData.forEach((_, idx) => {
-        const { kLocal, dofs } = getBarLocalData(idx);
+      barsData.forEach(b => {
+        const n1 = nodesData[b[0] - 1];
+        const n2 = nodesData[b[1] - 1];
+        const dx = n2.x - n1.x;
+        const dy = n2.y - n1.y;
+        const L = Math.hypot(dx, dy);
+        const c = dx / L;
+        const s = dy / L;
+        const factor = a / L;
+
+        const c2 = c * c * factor;
+        const s2 = s * s * factor;
+        const cs = c * s * factor;
+
+        const kLocal = [
+          [ c2,  cs, -c2, -cs],
+          [ cs,  s2, -cs, -s2],
+          [-c2, -cs,  c2,  cs],
+          [-cs, -s2,  cs,  s2]
+        ];
+
+        const dofs = [
+          (n1.id - 1) * 2,
+          (n1.id - 1) * 2 + 1,
+          (n2.id - 1) * 2,
+          (n2.id - 1) * 2 + 1
+        ];
+
         for (let i = 0; i < 4; i++) {
           for (let j = 0; j < 4; j++) {
-            K[dofs[i] - 1][dofs[j] - 1] += kLocal[i][j];
+            K[dofs[i]][dofs[j]] += kLocal[i][j];
           }
         }
       });
@@ -1913,67 +1947,8 @@
       if (colHdr) colHdr.classList.remove('!bg-indo-orange', '!text-white');
     }
 
-    function initElementSelector() {
-      const sel = document.getElementById('bar-selector');
-      barsData.forEach((b, idx) => {
-        const opt = document.createElement('option');
-        opt.value = idx;
-        opt.textContent = `Barra B${idx + 1} (Nodo N${b[0]} → Nodo N${b[1]})`;
-        sel.appendChild(opt);
-      });
-      renderElementBlock();
-    }
-
-    function renderElementBlock() {
-      const idx = parseInt(document.getElementById('bar-selector').value || '0', 10);
-      const data = getBarLocalData(idx);
-      const container = document.getElementById('element-block-container');
-
-      const dofLabels = [
-        `GDL ${data.dofs[0]} (N${data.n1.id}x)`,
-        `GDL ${data.dofs[1]} (N${data.n1.id}y)`,
-        `GDL ${data.dofs[2]} (N${data.n2.id}x)`,
-        `GDL ${data.dofs[3]} (N${data.n2.id}y)`
-      ];
-
-      let html = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-          <div class="lg:col-span-4 bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 text-xs">
-            <p class="font-display font-extrabold text-sm text-indo-purple">Parámetros Barra B${data.id}</p>
-            <p><span class="text-slate-500">Conectividad:</span> <strong class="font-mono">N${data.n1.id} → N${data.n2.id}</strong></p>
-            <p><span class="text-slate-500">Longitud (L):</span> <strong class="font-mono">${data.L.toFixed(3)} m</strong></p>
-            <p><span class="text-slate-500">cos(θ):</span> <strong class="font-mono">${data.c.toFixed(4)}</strong></p>
-            <p><span class="text-slate-500">sin(θ):</span> <strong class="font-mono">${data.s.toFixed(4)}</strong></p>
-            <p><span class="text-slate-500">Vector de ensamblaje:</span> <strong class="font-mono text-indo-orange">[${data.dofs.join(', ')}]</strong></p>
-          </div>
-          <div class="lg:col-span-8">
-            <table class="w-full text-center font-mono text-xs border-collapse rounded-2xl overflow-hidden border border-slate-200">
-              <thead>
-                <tr class="bg-indo-purple text-white">
-                  <th class="p-2.5">k̃_B${data.id}</th>
-                  ${dofLabels.map(lbl => `<th class="p-2.5">${lbl}</th>`).join('')}
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${data.kLocal.map((row, rIdx) => `
-                  <tr>
-                    <th class="p-2.5 bg-purple-50 text-indo-purple font-bold">${dofLabels[rIdx]}</th>
-                    ${row.map(v => {
-                      const cls = Math.abs(v) < 1e-6 ? 'text-slate-300' : (v > 0 ? 'bg-orange-50 text-orange-800 font-bold' : 'bg-blue-50 text-blue-800 font-bold');
-                      return `<td class="p-2.5 ${cls}">${Math.abs(v) < 1e-6 ? '0.000' : v.toFixed(3)}</td>`;
-                    }).join('')}
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-      container.innerHTML = html;
-    }
-
     function switchResultTab(tabName) {
-      ['matrix', 'elements', 'bars', 'nodes'].forEach(t => {
+      ['matrix', 'bars', 'nodes'].forEach(t => {
         document.getElementById('res-tab-' + t).classList.add('hidden');
         const btn = document.getElementById('tab-btn-' + t);
         btn.classList.remove('bg-indo-purple', 'text-white');
@@ -2023,7 +1998,6 @@
       renderModelTrussSVG('bars', 'all');
       initQRCode();
       renderStiffnessMatrix(12);
-      initElementSelector();
       populateNodesTables();
     });
   </script>
